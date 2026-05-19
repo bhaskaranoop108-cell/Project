@@ -1,0 +1,435 @@
+/* ============================================================
+   InvoGen — Premium Design System
+   ============================================================ */
+
+/* ---------- Google Fonts (loaded via _head.php) ---------- */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  --ig-bg:          #f0f2f5;
+  --ig-surface:     #ffffff;
+  --ig-surface-alt: #f8f9fc;
+  --ig-border:      rgba(0,0,0,0.06);
+
+  --ig-sidebar-bg:  #ffffff;
+  --ig-sidebar-txt: #64748b;
+  --ig-sidebar-act: #4f46e5;
+
+  --ig-primary:     #6366f1;
+  --ig-primary-rgb: 99,102,241;
+  --ig-secondary:   #14b8a6;
+  --ig-accent:      #f59e0b;
+  --ig-danger:      #ef4444;
+  --ig-success:     #22c55e;
+  --ig-info:        #3b82f6;
+
+  --ig-text:        #1e293b;
+  --ig-text-muted:  #64748b;
+  --ig-text-light:  #94a3b8;
+
+  --ig-radius:      14px;
+  --ig-radius-sm:   8px;
+  --ig-radius-lg:   20px;
+  --ig-shadow:      0 4px 24px rgba(0,0,0,0.06);
+  --ig-shadow-lg:   0 12px 40px rgba(0,0,0,0.10);
+  --ig-transition:  all .25s cubic-bezier(.4,0,.2,1);
+
+  --ig-font:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--ig-font) !important;
+  background: var(--ig-bg) !important;
+  color: var(--ig-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Animations ---------- */
+@keyframes igFadeIn {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes igSlideUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes igShimmer {
+  0%   { background-position:-200% 0; }
+  100% { background-position:200% 0; }
+}
+
+@keyframes igPulseGlow {
+  0%,100% { box-shadow:0 0 0 0 rgba(var(--ig-primary-rgb),.4); }
+  50%     { box-shadow:0 0 0 10px rgba(var(--ig-primary-rgb),0); }
+}
+
+@keyframes igGradientShift {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.ig-animate-in {
+  animation: igFadeIn .5s ease both;
+}
+
+/* ---------- Sidebar Overrides ---------- */
+.sidebar-nav-wrapper {
+  background: var(--ig-sidebar-bg) !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+.sidebar-nav-wrapper .navbar-logo a {
+  color: var(--ig-sidebar-act) !important;
+  font-weight: 800 !important;
+  font-size: 32px !important;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-nav-wrapper .navbar-logo a span {
+  color: #0ea5e9 !important;
+}
+
+.sidebar-nav-wrapper .sidebar-nav ul li a {
+  color: var(--ig-sidebar-txt) !important;
+  padding: 11px 20px !important;
+  margin: 2px 12px !important;
+  border-radius: var(--ig-radius-sm) !important;
+  transition: var(--ig-transition) !important;
+  font-weight: 500 !important;
+}
+
+.sidebar-nav-wrapper .sidebar-nav ul li a:hover {
+  background: #eef2ff !important;
+  color: #1e293b !important;
+}
+
+.sidebar-nav-wrapper .sidebar-nav ul li a .icon svg {
+  fill: var(--ig-sidebar-txt) !important;
+  transition: var(--ig-transition) !important;
+}
+
+.sidebar-nav-wrapper .sidebar-nav ul li a:hover .icon svg {
+  fill: var(--ig-primary) !important;
+}
+
+.sidebar-nav-wrapper .sidebar-nav ul li a .text {
+  font-size: 14px !important;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Header Overrides ---------- */
+.header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+
+.header .profile-box .profile-info .info .image img {
+  border: 2px solid var(--ig-primary);
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.header .profile-box .dropdown-menu {
+  border: 1px solid var(--ig-border) !important;
+  border-radius: var(--ig-radius) !important;
+  box-shadow: var(--ig-shadow-lg) !important;
+  padding: 8px !important;
+}
+
+/* ---------- Cards ---------- */
+.ig-card,
+.card-style,
+.icon-card {
+  background: var(--ig-surface) !important;
+  border: 1px solid var(--ig-border) !important;
+  border-radius: var(--ig-radius) !important;
+  box-shadow: var(--ig-shadow) !important;
+  transition: var(--ig-transition) !important;
+}
+
+.ig-card:hover,
+.icon-card:hover {
+  box-shadow: var(--ig-shadow-lg) !important;
+  transform: translateY(-3px);
+}
+
+/* Dashboard icon-cards */
+.icon-card {
+  padding: 24px !important;
+  animation: igFadeIn .5s ease both;
+}
+
+.icon-card:nth-child(1) { animation-delay:.05s; }
+.icon-card:nth-child(2) { animation-delay:.1s; }
+.icon-card:nth-child(3) { animation-delay:.15s; }
+.icon-card:nth-child(4) { animation-delay:.2s; }
+
+.icon-card .icon {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.icon-card .icon.purple { background: linear-gradient(135deg,#8b5cf6,#6366f1) !important; }
+.icon-card .icon.success { background: linear-gradient(135deg,#22c55e,#14b8a6) !important; }
+.icon-card .icon.primary { background: linear-gradient(135deg,#3b82f6,#6366f1) !important; }
+.icon-card .icon.orange  { background: linear-gradient(135deg,#f59e0b,#f97316) !important; }
+
+.icon-card .icon i {
+  color: #fff !important;
+  font-size: 22px !important;
+}
+
+.icon-card .content h6 {
+  color: var(--ig-text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.icon-card .content h3 {
+  color: var(--ig-text) !important;
+  font-weight: 700 !important;
+  font-size: 28px !important;
+}
+
+/* ---------- Tables ---------- */
+.ig-table,
+.table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100% !important;
+}
+
+.ig-table thead th,
+.table thead th {
+  background: linear-gradient(135deg, #1e293b, #334155) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  padding: 14px 16px !important;
+  border: none !important;
+  white-space: nowrap !important;
+}
+
+.ig-table thead th:first-child,
+.table thead th:first-child {
+  border-radius: var(--ig-radius-sm) 0 0 0 !important;
+}
+
+.ig-table thead th:last-child,
+.table thead th:last-child {
+  border-radius: 0 var(--ig-radius-sm) 0 0 !important;
+}
+
+.ig-table tbody td,
+.table tbody td {
+  padding: 13px 16px !important;
+  font-size: 14px !important;
+  color: var(--ig-text) !important;
+  border-bottom: 1px solid var(--ig-border) !important;
+  border-left: none !important;
+  border-right: none !important;
+  vertical-align: middle !important;
+  transition: var(--ig-transition) !important;
+}
+
+.ig-table tbody tr:hover td,
+.table tbody tr:hover td {
+  background: rgba(99,102,241,0.04) !important;
+}
+
+.ig-table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 var(--ig-radius-sm);
+}
+
+.ig-table tbody tr:last-child td:last-child {
+  border-radius: 0 0 var(--ig-radius-sm) 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--ig-font) !important;
+  font-weight: 600 !important;
+  border-radius: var(--ig-radius-sm) !important;
+  transition: var(--ig-transition) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.3px !important;
+  padding: 8px 18px !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ig-primary), #818cf8) !important;
+  border: none !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--ig-success), var(--ig-secondary)) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--ig-danger), #f87171) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--ig-accent), #fbbf24) !important;
+  border: none !important;
+  color: #1e293b !important;
+}
+
+.btn-dark {
+  background: linear-gradient(135deg, #1e293b, #334155) !important;
+  border: none !important;
+}
+
+.main-btn.primary-btn {
+  background: linear-gradient(135deg, var(--ig-primary), #818cf8) !important;
+  border: none !important;
+  border-radius: var(--ig-radius-sm) !important;
+  font-weight: 600 !important;
+  transition: var(--ig-transition) !important;
+}
+
+.main-btn.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(var(--ig-primary-rgb),0.35) !important;
+}
+
+/* ---------- Form Controls ---------- */
+.form-control,
+.form-select {
+  font-family: var(--ig-font) !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: var(--ig-radius-sm) !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  transition: var(--ig-transition) !important;
+  background: var(--ig-surface) !important;
+  color: var(--ig-text) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ig-primary) !important;
+  box-shadow: 0 0 0 3px rgba(var(--ig-primary-rgb),0.12) !important;
+  outline: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--ig-text-light) !important;
+}
+
+.form-label {
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  color: var(--ig-text) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+  margin-bottom: 6px !important;
+}
+
+/* ---------- Progress Bar ---------- */
+.custom-progress {
+  height: 12px !important;
+  border-radius: 20px !important;
+  background: #e2e8f0 !important;
+  overflow: hidden !important;
+}
+
+.custom-bar {
+  background: linear-gradient(90deg, var(--ig-primary), var(--ig-secondary)) !important;
+  border-radius: 20px !important;
+  transition: width 1s ease !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 12px !important;
+}
+
+/* ---------- Section Title ---------- */
+.title-wrapper .title h2 {
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  color: var(--ig-text) !important;
+  position: relative;
+  display: inline-block;
+}
+
+.title-wrapper .title h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ig-primary), var(--ig-secondary));
+  border-radius: 3px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb-item a {
+  color: var(--ig-primary) !important;
+  font-weight: 500;
+}
+
+.breadcrumb-item.active {
+  color: var(--ig-text-muted) !important;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: transparent !important;
+  border-top: 1px solid var(--ig-border) !important;
+}
+
+.footer .terms a {
+  color: var(--ig-text-muted) !important;
+  transition: var(--ig-transition);
+}
+
+.footer .terms a:hover {
+  color: var(--ig-primary) !important;
+}
+
+/* ---------- Invoice Card (dashboard) ---------- */
+.invoice-card {
+  border-radius: var(--ig-radius) !important;
+  border: 1px solid var(--ig-border) !important;
+  background: var(--ig-surface) !important;
+}
+
+.invoice-card .card-title {
+  color: var(--ig-text) !important;
+  font-size: 18px !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .icon-card .content h3 {
+    font-size: 22px !important;
+  }
+  .title-wrapper .title h2 {
+    font-size: 20px !important;
+  }
+}
